@@ -65,8 +65,8 @@ function App() {
 
   return (
     <main className="container">
-      <h1>Task Progress Tracker</h1>
-      <p>Frontend + Backend Connection Demo</p>
+      <h1 className="title">Task Progress Tracker</h1>
+      <p className="subtitle">Frontend + Backend Connection Demo</p>
 
       <form onSubmit={handleAddTask} className="form-row">
         <input
@@ -81,23 +81,27 @@ function App() {
           value={category}
           onChange={(e) => setCategory(e.target.value)}
         />
-        <button type="submit">Add Task</button>
+        <button type="submit" className="primary-btn">
+          Add Task
+        </button>
       </form>
 
-      <p>{message}</p>
+      {message ? <p className="message">{message}</p> : null}
 
-      <h2>Task List ({tasks.length})</h2>
+      <h2 className="section-title">Task List ({tasks.length})</h2>
 
       <section className="list">
         {tasks.map((task) => (
           <article key={task.id} className="card">
             <h3>{task.title}</h3>
             <p>Category: {task.category}</p>
-            <p>Status: {task.status}</p>
-            <button type="button" onClick={() => handleToggle(task.id)}>
+            <p>
+              Status: <span className={`status ${task.status}`}>{task.status}</span>
+            </p>
+            <button type="button" className="toggle-btn" onClick={() => handleToggle(task.id)}>
               Toggle Status
             </button>
-            <button type="button" onClick={() => handleDelete(task.id)}>
+            <button type="button" className="delete-btn" onClick={() => handleDelete(task.id)}>
               Delete
             </button>
           </article>
